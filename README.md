@@ -16,6 +16,28 @@ During the data analysis, I found and handled important features of the dataset:
 
 ---
 
+## Power BI Dashboard
+
+I created an interactive Power BI dashboard to analyze customer churn and explore churn patterns across different customer segments.
+
+The dashboard includes:
+
+* Overall customer churn distribution and key KPIs.
+* Churned customers by Internet Service, Contract Type, Tenure Group, Age Group, Monthly Charges, and Gender.
+* Interactive filters for customer segmentation.
+
+
+---
+
+### Dashboard Preview
+
+![Customer Churn Power BI Dashboard](images/powerbi_dashboard.png)
+
+The dashboard allows users to explore churn patterns across different customer segments using interactive filters.
+
+
+---
+
 ## Pipeline and Modeling
 To prevent **data leakage**, I used the `Pipeline` from the `scikit-learn` library to perform `StandardScaler` feature scaling.
 
@@ -31,7 +53,7 @@ I built and tested the following models: Logistic Regression, KNeighborsClassifi
 | Logistic Regression (Balanced) | 0.855 | 0.993 | 0.842 | 0.911 | 0.957 | 0.995 |
 | Logistic Regression (Not Balanced) | 0.910 | 0.934 | 0.966 | 0.950 | 0.952 | 0.994 |
 | KNeighbors | 0.935 | 0.956 | 0.972 | 0.964 | 0.907 | 0.979 |
-| Decision Tree | 0.970 | **1.000** | 0.966 | 0.983 | 0.982 | 0.997 |
+| Decision Tree | 0.970 | 1.000 | 0.966 | 0.983 | 0.982 | 0.997 |
 | **Random Forest** | **0.975** | **1.000** | **0.972** | **0.986** | **0.987** | **0.999** |
 
 I chose **Random Forest** as the final model because it showed the best balance of metrics for business when optimized by F1-score. The model learned to separate customers well, giving perfect precision (Precision = 1.000) while finding 97.2% of real churn (Recall = 0.972). The high reliability of the algorithm is also confirmed by threshold-independent metrics: ROC-AUC is 0.987, and the strict PR-AUC score reached a nearly perfect 0.999.
